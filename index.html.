@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Для мамы ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      color: #222;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.35), rgba(255,230,240,0.65)),
+        url("mama.jpg") center / cover no-repeat;
+      z-index: -3;
+      animation: zoomBg 12s ease-in-out infinite alternate;
+    }
+
+    .blur {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(2px);
+      z-index: -2;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      padding: 35px 25px;
+      text-align: center;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 25px 70px rgba(255, 90, 150, 0.28);
+      animation: cardShow 1s cubic-bezier(.22,1,.36,1);
+      position: relative;
+      z-index: 3;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin-bottom: 16px;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 25px;
+      animation: fadeUp 1s 0.35s both;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.5s both;
+    }
+
+    button {
+      border: none;
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        transform .45s cubic-bezier(.22,1,.36,1),
+        box-shadow .45s ease,
+        background .45s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff5c9a, #ff2f7d);
+      color: white;
+      box-shadow: 0 14px 30px rgba(255, 47, 125, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 45px rgba(255, 47, 125, 0.45);
+    }
+
+    #noBtn {
+      background: white;
+      color: #666;
+      box-shadow: 0 10px 25px rgba(0,0,0,.1);
+      position: relative;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      animation: messageShow .8s cubic-bezier(.22,1,.36,1);
+    }
+
+    .message h2 {
+      color: #ff2f7d;
+      margin-bottom: 14px;
+      font-size: 26px;
+    }
+
+    .message p {
+      margin-bottom: 0;
+      font-size: 17px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatHeart linear forwards;
+    }
+
+    @keyframes zoomBg {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes cardShow {
+      from {
+        opacity: 0;
+        transform: translateY(45px) scale(.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes messageShow {
+      from {
+        opacity: 0;
+        transform: scale(.85) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(.6) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-115vh) scale(1.4) rotate(360deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 20px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      p {
+        font-size: 17px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background"></div>
+  <div class="blur"></div>
+
+  <div class="card">
+    <h1>Мамочка ❤️</h1>
+
+    <p>
+      Это маленький сюрприз для тебя.
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Узнать, что про тебя думает сын ❤️</button>
+      <button id="noBtn">Не узнать</button>
+    </div>
+
+    <div class="message" id="message">
+      <h2>Ты самая лучшая ❤️</h2>
+
+      <p>
+        Мамочка, ты самая лучшая в этом мире.
+        Я очень тебе благодарен за всё.
+        Это единственный сюрприз, который я пока могу тебе сделать.
+        Я тебя очень люблю ❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      createManyHearts();
+    });
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    function moveNoButton() {
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 180 - 90;
+      const rotate = Math.random() * 20 - 10;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${rotate}deg)`;
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 22 + 18 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    function createManyHearts() {
+      for (let i = 0; i < 70; i++) {
+        setTimeout(createHeart, i * 55);
+      }
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
